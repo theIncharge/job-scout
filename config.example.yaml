@@ -1,0 +1,57 @@
+# Job Scout settings. The easiest way to create your own is:
+#     ./run.sh setup path/to/resume.pdf
+# or copy this file to config.yaml and edit it. config.yaml is ignored by git.
+
+candidate:
+  name: Your Name
+  email: you@example.com
+  phone: ""
+  resume_pdf: resume/resume.pdf          # a text-based PDF (not a scan)
+  current_location: ""
+  years_experience: 5
+  notice_period: Immediate
+  min_salary: 0                          # yearly, in salary_currency; 0 = no minimum
+  salary_currency: USD
+  linkedin: ""
+  github: ""
+
+preferences:
+  location:
+    home_country: United States          # where you live and can legally work
+    priority_cities: []                  # ranked first, e.g. [Berlin, Munich]
+    include_rest_of_country: true
+    include_remote: true                 # remote jobs open to your country or worldwide
+    also_authorised_in: []               # other countries where you need no visa
+    extra_home_places: []                # city names in your country that aren't recognised
+    abroad: sponsorship                  # sponsorship (only if a visa is offered) | any | none
+  focus: >
+    Describe the roles and level you want, and what to avoid. Claude uses this when scoring.
+  # Job titles must contain one of these (case-insensitive) to be considered at all...
+  title_include: [engineer, developer, sde, sre, devops, architect, programmer]
+  # ...and none of these.
+  title_exclude: [intern, internship, manager, director, head of, vp, vice president, recruiter,
+                  sales, account executive, marketing]
+  min_score: 60                          # lower scores are hidden by default in the dashboard
+
+scoring:
+  enabled: true                          # false = filters only, no API key needed
+  model: claude-haiku-5-5                # claude-opus-5-5 is more careful and about 40x the cost
+  effort: low
+  max_jobs_per_run: 150                  # cap on API spend per run
+  workers: 4
+
+# Companies to watch, by job board. Add more any time: the name is the
+# part of their careers URL, e.g. jobs.lever.co/<name>, boards.greenhouse.io/<name>,
+# jobs.ashbyhq.com/<name>.
+companies:
+  greenhouse: [razorpaysoftwareprivatelimited, groww, druva, rubrik, databricks, mongodb, elastic,
+               gitlab, datadog, stripe, twilio, okta, coinbase, airbnb, inmobi, slice, agoda,
+               highradius, coursera, airtable, intercom, zscaler, observeai, toast, gusto, samsara,
+               fivetran, cockroachlabs, grafanalabs, newrelic, sumologic, pagerduty, fastly, netlify,
+               planetscale, singlestore, yugabyte, sigmoid, vercel,
+               # employers that often relocate people
+               adyen, hellofresh, celonis, monzo, deliveroo, trivago, sumup, cloudflare, canonical,
+               tamara, cabify, discord]
+  lever: [meesho, cred, zeta, paytm, fi, mindtickle, nium, hevodata, swile, jobandtalent]
+  ashby: [atlan, ramp, notion, supabase, posthog, replit, linear, plaid, sarvam, tekion, temporal,
+          render, railway, clickhouse, redis, doctolib, alan]

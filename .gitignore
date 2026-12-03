@@ -1,0 +1,11 @@
+.venv/
+.env
+.env.*
+!.env.example
+data/
+resume/
+config.yaml
+*.bak
+*.pdf
+.claude/
+__pycache__/
